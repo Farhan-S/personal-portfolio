@@ -1,14 +1,12 @@
-'use client';
+"use client";
 
-import React from 'react';
-import { Card } from '@/components/ui/card';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { ProjectView } from './project-view';
-import { ArchitectureView } from './architecture-view';
-import { MistakesView } from './mistakes-view';
-import { TradeoffsView } from './tradeoffs-view';
-import type { ProjectNode } from '@/lib/types-v2';
-import { MessageSquare, Code2, FileText } from 'lucide-react';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import type { ProjectNode } from "@/lib/types-v2";
+import { Code2, FileText, MessageSquare } from "lucide-react";
+import { ArchitectureView } from "./architecture-view";
+import { MistakesView } from "./mistakes-view";
+import { ProjectView } from "./project-view";
+import { TradeoffsView } from "./tradeoffs-view";
 
 interface ContextPanelProps {
   project: ProjectNode | null;
@@ -16,13 +14,19 @@ interface ContextPanelProps {
   onTabChange: (tab: string) => void;
 }
 
-export function ContextPanel({ project, activeTab, onTabChange }: ContextPanelProps) {
+export function ContextPanel({
+  project,
+  activeTab,
+  onTabChange,
+}: ContextPanelProps) {
   if (!project) {
     return (
       <div className="h-full flex items-center justify-center p-8">
         <div className="max-w-md text-center space-y-6">
           <div className="space-y-2">
-            <h2 className="text-2xl font-mono font-medium">Engineering Portfolio</h2>
+            <h2 className="text-2xl font-mono font-medium">
+              Engineering Portfolio
+            </h2>
             <p className="text-sm text-muted-foreground font-mono">
               AI-driven exploration system
             </p>
@@ -42,7 +46,9 @@ export function ContextPanel({ project, activeTab, onTabChange }: ContextPanelPr
             <div className="flex items-start gap-3 p-3 rounded-lg border bg-card/50">
               <Code2 className="w-4 h-4 mt-0.5 text-muted-foreground" />
               <div>
-                <p className="text-sm font-medium font-mono">Explore architecture</p>
+                <p className="text-sm font-medium font-mono">
+                  Explore architecture
+                </p>
                 <p className="text-xs text-muted-foreground">
                   Try: &quot;Explain your architecture decisions&quot;
                 </p>
@@ -52,7 +58,9 @@ export function ContextPanel({ project, activeTab, onTabChange }: ContextPanelPr
             <div className="flex items-start gap-3 p-3 rounded-lg border bg-card/50">
               <FileText className="w-4 h-4 mt-0.5 text-muted-foreground" />
               <div>
-                <p className="text-sm font-medium font-mono">Learn from mistakes</p>
+                <p className="text-sm font-medium font-mono">
+                  Learn from mistakes
+                </p>
                 <p className="text-xs text-muted-foreground">
                   Try: &quot;What mistakes did you make?&quot;
                 </p>
@@ -72,28 +80,32 @@ export function ContextPanel({ project, activeTab, onTabChange }: ContextPanelPr
 
   return (
     <div className="h-full flex flex-col">
-      <Tabs value={activeTab} onValueChange={onTabChange} className="flex-1 flex flex-col">
+      <Tabs
+        value={activeTab}
+        onValueChange={onTabChange}
+        className="flex-1 flex flex-col"
+      >
         <div className="border-b px-6 pt-4">
           <TabsList className="w-full justify-start bg-transparent p-0 h-auto border-0">
-            <TabsTrigger 
+            <TabsTrigger
               value="overview"
               className="data-[state=active]:bg-transparent data-[state=active]:border-b-2 data-[state=active]:border-foreground rounded-none font-mono text-xs"
             >
               Overview
             </TabsTrigger>
-            <TabsTrigger 
+            <TabsTrigger
               value="architecture"
               className="data-[state=active]:bg-transparent data-[state=active]:border-b-2 data-[state=active]:border-foreground rounded-none font-mono text-xs"
             >
               Architecture
             </TabsTrigger>
-            <TabsTrigger 
+            <TabsTrigger
               value="tradeoffs"
               className="data-[state=active]:bg-transparent data-[state=active]:border-b-2 data-[state=active]:border-foreground rounded-none font-mono text-xs"
             >
               Tradeoffs
             </TabsTrigger>
-            <TabsTrigger 
+            <TabsTrigger
               value="mistakes"
               className="data-[state=active]:bg-transparent data-[state=active]:border-b-2 data-[state=active]:border-foreground rounded-none font-mono text-xs"
             >

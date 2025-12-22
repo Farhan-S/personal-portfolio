@@ -4,7 +4,7 @@ import type { GeminiResponse, Intent, SessionContext } from "./types-v2";
 
 const API_KEY = process.env.NEXT_PUBLIC_GEMINI_API_KEY || "";
 
-if (!API_KEY && typeof window !== 'undefined') {
+if (!API_KEY && typeof window !== "undefined") {
   console.error("NEXT_PUBLIC_GEMINI_API_KEY is not set");
 }
 
@@ -61,8 +61,8 @@ export class GeminiController {
 
   constructor(sessionContext: SessionContext) {
     // Use gemini-pro for v0.21.0 SDK
-    this.model = genAI.getGenerativeModel({ 
-      model: "gemini-pro"
+    this.model = genAI.getGenerativeModel({
+      model: "gemini-pro",
     });
     this.sessionContext = sessionContext;
   }
@@ -85,7 +85,7 @@ export class GeminiController {
       return geminiResponse;
     } catch (error) {
       console.error("Gemini API error:", error);
-      
+
       // Log more details for debugging
       if (error instanceof Error) {
         console.error("Error details:", error.message);

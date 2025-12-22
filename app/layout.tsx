@@ -1,7 +1,7 @@
+import { PortfolioProviderV2 } from "@/lib/portfolio-context-v2";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { PortfolioProviderV2 } from "@/lib/portfolio-context-v2";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -25,7 +25,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
+      <body
+        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+      >
         <PortfolioProviderV2>{children}</PortfolioProviderV2>
       </body>
     </html>

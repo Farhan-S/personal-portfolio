@@ -1,24 +1,31 @@
-'use client';
+"use client";
 
-import React, { useState, useRef, useEffect } from 'react';
-import { Card } from '@/components/ui/card';
-import { Input } from '@/components/ui/input';
-import { Button } from '@/components/ui/button';
-import { ScrollArea } from '@/components/ui/scroll-area';
-import { Send, FolderGit2, Code2, AlertCircle, Sparkles } from 'lucide-react';
-import { usePortfolioV2 } from '@/lib/portfolio-context-v2';
-import { GeminiController } from '@/lib/gemini-controller';
-import type { GeminiResponse } from '@/lib/types-v2';
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { ScrollArea } from "@/components/ui/scroll-area";
+import { GeminiController } from "@/lib/gemini-controller";
+import { usePortfolioV2 } from "@/lib/portfolio-context-v2";
+import type { GeminiResponse } from "@/lib/types-v2";
+import { AlertCircle, Code2, FolderGit2, Send, Sparkles } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 
 interface ChatInterfaceProps {
   onIntentReceived: (response: GeminiResponse) => void;
 }
 
 const QUICK_ACTIONS = [
-  { label: 'Projects', icon: FolderGit2, prompt: 'Show me your projects' },
-  { label: 'Architecture', icon: Code2, prompt: 'Explain your architecture decisions' },
-  { label: 'Mistakes', icon: AlertCircle, prompt: 'Tell me about mistakes you made' },
-  { label: 'Best Work', icon: Sparkles, prompt: 'What is your best project?' },
+  { label: "Projects", icon: FolderGit2, prompt: "Show me your projects" },
+  {
+    label: "Architecture",
+    icon: Code2,
+    prompt: "Explain your architecture decisions",
+  },
+  {
+    label: "Mistakes",
+    icon: AlertCircle,
+    prompt: "Tell me about mistakes you made",
+  },
+  { label: "Best Work", icon: Sparkles, prompt: "What is your best project?" },
 ];
 
 interface ChatInterfaceProps {
@@ -26,11 +33,11 @@ interface ChatInterfaceProps {
 }
 
 export function ChatInterface({ onIntentReceived }: ChatInterfaceProps) {
-  const [input, setInput] = useState('');
+  const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
-  
+
   const context = usePortfolioV2();
   const controllerRef = useRef<GeminiController | null>(null);
 
@@ -58,25 +65,27 @@ export function ChatInterface({ onIntentReceived }: ChatInterfaceProps) {
     if (!messageToSend || isLoading || !controllerRef.current) return;
 
     if (!messageOverride) {
-      setInput('');
+      setInput("");
     }
     setIsLoading(true);
 
     // Add user message to history
     context.addMessage({
-      role: 'user',
+      role: "user",
       content: messageToSend,
       timestamp: new Date(),
     });
 
     try {
       // Get Gemini response
-      const response = await controllerRef.current.processUserInput(messageToSend);
+      const response = await controllerRef.current.processUserInput(
+        messageToSend
+      );
 
       // Add assistant message to history
       context.addMessage({
-        role: 'assistant',
-        content: response.content?.text || '',
+        role: "assistant",
+        content: response.content?.text || "",
         timestamp: new Date(),
         intent: response.intent,
       });
@@ -84,11 +93,12 @@ export function ChatInterface({ onIntentReceived }: ChatInterfaceProps) {
       // Notify parent of intent
       onIntentReceived(response);
     } catch (error) {
-      console.error('Error processing message:', error);
-      
+      console.error("Error processing message:", error);
+
       context.addMessage({
-        role: 'assistant',
-        content: 'I encountered an error processing your request. Please try again.',
+        role: "assistant",
+        content:
+          "I encountered an error processing your request. Please try again.",
         timestamp: new Date(),
       });
     } finally {
@@ -106,7 +116,9 @@ export function ChatInterface({ onIntentReceived }: ChatInterfaceProps) {
             <div className="text-muted-foreground space-y-6">
               <div className="py-4 space-y-2">
                 <p className="text-sm font-mono">Start exploring.</p>
-                <p className="text-xs font-mono opacity-60">Click a tool or ask anything</p>
+                <p className="text-xs font-mono opacity-60">
+                  Click a tool or ask anything
+                </p>
               </div>
 
               {/* Quick Action Tools */}
@@ -122,7 +134,9 @@ export function ChatInterface({ onIntentReceived }: ChatInterfaceProps) {
                     >
                       <div className="flex items-center gap-2 mb-1">
                         <Icon className="w-3.5 h-3.5" />
-                        <span className="text-xs font-mono font-medium">{action.label}</span>
+                        <span className="text-xs font-mono font-medium">
+                          {action.label}
+                        </span>
                       </div>
                       <p className="text-xs text-muted-foreground font-mono opacity-60">
                         {action.prompt}
@@ -137,19 +151,21 @@ export function ChatInterface({ onIntentReceived }: ChatInterfaceProps) {
           {context.conversationHistory.map((message, idx) => (
             <div
               key={idx}
-              className={`flex ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}
+              className={`flex ${
+                message.role === "user" ? "justify-end" : "justify-start"
+              }`}
             >
               <div
                 className={`max-w-[85%] ${
-                  message.role === 'user'
-                    ? 'bg-foreground text-background px-3 py-2 rounded-lg'
-                    : 'text-foreground'
+                  message.role === "user"
+                    ? "bg-foreground text-background px-3 py-2 rounded-lg"
+                    : "text-foreground"
                 }`}
               >
                 <p className="text-sm font-mono leading-relaxed whitespace-pre-line">
                   {message.content}
                 </p>
-                {message.role === 'assistant' && message.intent && (
+                {message.role === "assistant" && message.intent && (
                   <p className="text-xs text-muted-foreground mt-2 font-mono opacity-50">
                     [{message.intent}]
                   </p>
@@ -162,9 +178,18 @@ export function ChatInterface({ onIntentReceived }: ChatInterfaceProps) {
             <div className="flex justify-start">
               <div className="text-muted-foreground">
                 <div className="flex gap-1">
-                  <div className="w-1.5 h-1.5 bg-foreground/40 rounded-full animate-bounce" style={{ animationDelay: '0ms' }} />
-                  <div className="w-1.5 h-1.5 bg-foreground/40 rounded-full animate-bounce" style={{ animationDelay: '150ms' }} />
-                  <div className="w-1.5 h-1.5 bg-foreground/40 rounded-full animate-bounce" style={{ animationDelay: '300ms' }} />
+                  <div
+                    className="w-1.5 h-1.5 bg-foreground/40 rounded-full animate-bounce"
+                    style={{ animationDelay: "0ms" }}
+                  />
+                  <div
+                    className="w-1.5 h-1.5 bg-foreground/40 rounded-full animate-bounce"
+                    style={{ animationDelay: "150ms" }}
+                  />
+                  <div
+                    className="w-1.5 h-1.5 bg-foreground/40 rounded-full animate-bounce"
+                    style={{ animationDelay: "300ms" }}
+                  />
                 </div>
               </div>
             </div>
@@ -179,14 +204,14 @@ export function ChatInterface({ onIntentReceived }: ChatInterfaceProps) {
             ref={inputRef}
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            onKeyPress={(e) => e.key === 'Enter' && !e.shiftKey && handleSend()}
+            onKeyPress={(e) => e.key === "Enter" && !e.shiftKey && handleSend()}
             placeholder="ask anything..."
             disabled={isLoading}
             className="flex-1 font-mono text-sm border-0 bg-muted/50 focus-visible:ring-1"
           />
-          <Button 
-            onClick={() => handleSend()} 
-            disabled={isLoading || !input.trim()} 
+          <Button
+            onClick={() => handleSend()}
+            disabled={isLoading || !input.trim()}
             size="icon"
             variant="ghost"
             className="h-10 w-10"
